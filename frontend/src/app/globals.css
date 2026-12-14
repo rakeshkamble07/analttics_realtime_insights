@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --muted: #64748b;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --accent-surface: #eef2ff;
+  color-scheme: light;
+}
+
+html.dark {
+  --background: #080c15;
+  --foreground: #f8fafc;
+  --card-bg: #0f172a;
+  --card-border: #1e293b;
+  --muted: #94a3b8;
+  --surface: #0f172a;
+  --surface-muted: #131b2e;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border: #1e293b;
+  --accent-surface: rgba(99, 102, 241, 0.16);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-noto-sans), Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ========================================================================= */
+/* GLOBAL DARK MODE OVERRIDES ACROSS ALL DASHBOARD MODULES                   */
+/* ========================================================================= */
+
+html.dark body {
+  background-color: #080c15 !important;
+  color: #f8fafc !important;
+}
+
+/* Headings */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6,
+html.dark .MuiTypography-h4,
+html.dark .MuiTypography-h5,
+html.dark .MuiTypography-h6 {
+  color: #f8fafc !important;
+}
+
+/* Cards & Papers */
+html.dark .MuiPaper-root,
+html.dark .MuiCard-root {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #1e293b !important;
+}
+
+html.dark .MuiDivider-root {
+  border-color: #1e293b !important;
+}
+
+html.dark .MuiTypography-h1,
+html.dark .MuiTypography-h2,
+html.dark .MuiTypography-h3,
+html.dark .MuiTypography-h4,
+html.dark .MuiTypography-h5,
+html.dark .MuiTypography-h6 {
+  color: var(--text-primary) !important;
+}
+
+html.dark a.MuiTypography-root,
+html.dark .MuiLink-root {
+  color: #a5b4fc;
+}
+
+/* Inputs, TextFields, Selects */
+html.dark .MuiOutlinedInput-root {
+  background-color: #131b2e !important;
+  color: #f8fafc !important;
+}
+
+html.dark .MuiOutlinedInput-notchedOutline {
+  border-color: #1e293b !important;
+}
+
+html.dark .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #334155 !important;
+}
+
+html.dark .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #818cf8 !important;
+}
+
+html.dark .MuiSelect-select,
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color: #f8fafc !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+  opacity: 1 !important;
+}
+
+/* Menus & Popovers */
+html.dark .MuiMenu-paper,
+html.dark .MuiPopover-paper {
+  background-color: #0f172a !important;
+  border: 1px solid #1e293b !important;
+  color: #f8fafc !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark .MuiMenuItem-root {
+  color: #cbd5e1 !important;
+}
+
+html.dark .MuiMenuItem-root:hover {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+html.dark .MuiMenuItem-root.Mui-selected {
+  background-color: #1e1b4b !important;
+  color: #818cf8 !important;
+}
+
+html.dark .MuiFormLabel-root,
+html.dark .MuiInputLabel-root,
+html.dark .MuiFormControlLabel-label,
+html.dark .MuiTableSortLabel-root {
+  color: #cbd5e1;
+}
+
+html.dark .MuiCheckbox-root,
+html.dark .MuiRadio-root,
+html.dark .MuiSwitch-root {
+  color: #94a3b8;
+}
+
+html.dark .MuiTabs-root .MuiTab-root {
+  color: #94a3b8;
+}
+
+html.dark .MuiTabs-root .MuiTab-root.Mui-selected {
+  color: #a5b4fc;
+}
+
+html.dark .MuiTabs-indicator {
+  background-color: #818cf8;
+}
+
+/* Tables across Users, Orders, Products, Reports, Analytics */
+html.dark table {
+  background-color: #0f172a;
+}
+
+html.dark .MuiTableHead-root,
+html.dark .MuiTableHead-root tr,
+html.dark .MuiTableHead-root th,
+html.dark thead,
+html.dark thead tr,
+html.dark thead th {
+  background-color: #131b2e !important;
+  color: #94a3b8 !important;
+  border-bottom: 1px solid #1e293b !important;
+}
+
+html.dark .MuiTableCell-root,
+html.dark td {
+  border-bottom: 1px solid #1e293b !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .MuiTableRow-root:hover,
+html.dark .MuiTableRow-root:hover td,
+html.dark tr:hover td {
+  background-color: #131b2e !important;
+}
+
+html.dark .MuiTableRow-root.Mui-selected,
+html.dark .MuiTableRow-root.Mui-selected td {
+  background-color: #1e1b4b !important;
+}
+
+html.dark .MuiTablePagination-root {
+  color: #94a3b8 !important;
+  border-top: 1px solid #1e293b !important;
+}
+
+html.dark .MuiTablePagination-actions button {
+  color: #cbd5e1 !important;
+}
+
+html.dark .MuiPaginationItem-root {
+  color: #cbd5e1;
+  border-color: #1e293b;
+}
+
+html.dark .MuiPaginationItem-root.Mui-selected {
+  background-color: #4f2ded;
+  color: #ffffff;
+}
+
+/* Recharts Charts (Tooltips, Grids, Axes) */
+html.dark .recharts-default-tooltip {
+  background-color: #0f172a !important;
+  border: 1px solid #1e293b !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+  color: #f8fafc !important;
+}
+
+html.dark .recharts-tooltip-item-name,
+html.dark .recharts-tooltip-item-value,
+html.dark .recharts-tooltip-label {
+  color: #f8fafc !important;
+}
+
+html.dark .recharts-cartesian-grid line {
+  stroke: #1e293b !important;
+}
+
+html.dark .recharts-cartesian-axis-line,
+html.dark .recharts-cartesian-axis-tick-line {
+  stroke: #1e293b !important;
+}
+
+html.dark .recharts-text {
+  fill: #64748b !important;
+}
+
+/* Buttons and Chips */
+html.dark .MuiButton-outlined {
+  border-color: #1e293b;
+  color: #cbd5e1;
+}
+
+html.dark .MuiButton-outlined:hover {
+  border-color: #818cf8;
+  background-color: rgba(99, 102, 241, 0.1);
+  color: #818cf8;
+}
+
+html.dark .MuiChip-root {
+  border-color: #1e293b;
+}
+
+/* Scrollbars in dark mode */
+html.dark ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
